@@ -36,7 +36,7 @@ jobs:
         run: node scripts/build.mjs --check
       - name: 日付で切りかわる表示を、1日ずつ確かめる
         run: node --test scripts/test/date-switch.test.mjs
-      - name: 「声を届ける」のページと Issue フォームがそろっているかを確かめる
+      - name: 「声を届ける」のページ・README と、Issue フォームがそろっているかを確かめる
         run: node --test scripts/test/feedback.test.mjs
       - name: サイトを組み立てる
         run: node scripts/build.mjs

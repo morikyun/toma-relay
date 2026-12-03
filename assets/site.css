@@ -776,6 +776,7 @@ a.rnav:hover { transform: translateY(-2px); border-color: rgba(212, 175, 55, .7)
 }
 .fb-intro .sec__head { margin-bottom: 0; }
 .fb-intro__copy p { margin-top: 18px; max-width: 34em; color: var(--ink-2); }
+.fb-intro__copy .fb-intro__guide { margin-top: 4px; }
 .fb-before { padding: 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
 @media (min-width: 720px) { .fb-before { padding: 28px 30px; } }
 .fb-before__title { font-size: 18px; }

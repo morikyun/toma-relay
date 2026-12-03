@@ -1,7 +1,7 @@
 # AI（Codex など）に守ってもらう約束
 
 このリポジトリは「祈りの灯火リレー」の案内サイトです。Issue を読んで PR を作るときは、次を守ってください。
-しくみの説明は [README.md](README.md) にあります。
+しくみの説明は [docs/SITE_MAINTENANCE.md](docs/SITE_MAINTENANCE.md) にあります。
 
 ## 変えてよい場所
 
