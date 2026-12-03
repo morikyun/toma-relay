@@ -31,7 +31,7 @@ body:
     id: refs
     attributes:
       label: 参考の URL・画像
-      description: 似たことができるサイトなど。画像は、この欄に貼りつけられます。個人の情報や、人の顔が写っていないものにしてください。
+      description: 似たことができるサイトなど。画像は、この欄に貼りつけられます。連絡先などの個人の情報が写っていないものにしてください。人が写る写真は、公開の許可がとれているものだけにしてください。
   - type: checkboxes
     id: confirm
     attributes:

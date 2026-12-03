@@ -27,6 +27,36 @@ test('どのフォームにも、公開されることの注意と、送る前�
   }
 });
 
+// YAML では、くくらずに書いた 2027-07-07 は日付、40 は数、yes や true は真偽値として読まれる。
+// GitHub のフォームは、文字が入るところにそれがあると、フォームごと出なくなる
+const NOT_TEXT = /^(?:\d{4}-\d{1,2}-\d{1,2}(?:[Tt ].*)?|[-+]?(?:\d[\d_]*)?\.?\d+(?:e[-+]?\d+)?|[-+]?\d+(?::[0-5]?\d)+(?:\.\d*)?|0[xob][\da-f_]+|[-+]?\.(?:inf|nan)|true|false|yes|no|on|off|y|n|null|~)$/i;
+// 数や真偽値を書くところ
+const VALUE_KEYS = new Set(['required', 'default', 'multiple', 'blank_issues_enabled']);
+
+function notText(yaml) {
+  const found = [];
+  let block = -1; // 「|」のあとの、ひとかたまりの文の字下げ（この中は、すべて文字として読まれる）
+  yaml.split('\n').forEach((line, i) => {
+    const indent = /^ */.exec(line)[0].length;
+    if (block >= 0 && (line.trim() === '' || indent > block)) return;
+    block = -1;
+    const [, key = '', value] = /^\s*(?:-\s+)?(?:([\w-]+):(?:\s+|$))?(.*?)\s*$/.exec(line);
+    if (/^[|>][-+]?$/.test(value)) {
+      block = indent;
+      return;
+    }
+    if (!value || /^["'[{#]/.test(value) || VALUE_KEYS.has(key)) return;
+    if (NOT_TEXT.test(value)) found.push(`${i + 1}行目「${line.trim()}」`);
+  });
+  return found;
+}
+
+test('フォームの文字のところが、YAML で日付や数として読まれない', () => {
+  for (const f of [...forms, 'config.yml']) {
+    assert.deepEqual(notText(read(f)), [], `${f}：日付や数だけの値は、"2027-07-07" のように「"」でくくってください`);
+  }
+});
+
 test('ページのボタンが、それぞれのフォームを開く', async () => {
   const data = await loadAll(ROOT, '2026-07-01');
   const site = renderSite(data);
