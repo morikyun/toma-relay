@@ -1,0 +1,36 @@
+name: 質問・相談
+description: サイトや、このリレーについての質問・相談。どれを選ぶか迷ったときも、こちらへ。
+title: "[質問] "
+labels: ["質問"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        わからないことや、まだまとまっていない相談も、いつもの言葉で教えてください。
+        いちばん上の題名（Title）には、「[質問] はじめてでも参加できますか」のように短く書いてください。
+
+        **ここに書いた内容は、だれでも見られる形で公開されます。** 連絡先や、子どもの名前は書かないでください。
+  - type: textarea
+    id: body
+    attributes:
+      label: 質問・相談したいこと
+      description: わかる範囲だけで大丈夫です。
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 関係するページ
+      description: ページの名前か URL。わからなければ、空のままで大丈夫です。
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 送る前の確認
+      options:
+        - label: この内容が、だれでも見られる形で公開されることを理解しています
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        入力できたら、画面の下の「Create」を押してください（「Submit new issue」と出ることもあります）。
+        運営が読んで、この Issue のコメント欄でお返事します。

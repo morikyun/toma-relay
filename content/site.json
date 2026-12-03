@@ -10,7 +10,9 @@
   "links": {
     "notify": "",
     "volunteerForm": "",
-    "callForm": "",
+    "callForm": "/feedback/#call",
+    "contactForm": "",
+    "repo": "https://github.com/morikyun/toma-relay",
     "oshikatsu": "https://toma-oshikatsubu.pages.dev/",
     "oshikatsuStart": "https://toma-oshikatsubu.pages.dev/start/",
     "oshikatsuWords": "https://toma-oshikatsubu.pages.dev/words/",

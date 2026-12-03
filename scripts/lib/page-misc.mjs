@@ -5,13 +5,15 @@ import { mapFigure, venueCard, unknownCard, glossaryList } from './parts.mjs';
 
 const back = '<p class="vhero__back"><a href="/"><span aria-hidden="true">←</span> トップへ</a></p>';
 
-function pageHero({ title, lead, extra = '' }) {
+// ページのいちばん上。actions には、ページの中へ飛ぶボタンなどを入れられる
+export function pageHero({ title, lead, extra = '', actions = '' }) {
   return `<section class="phero theme-night" aria-labelledby="p-title">
   <div class="phero__inner${extra ? ' phero__inner--map' : ''} wrap">
     <div class="phero__text">
       ${back}
       <h1 class="phero__title" id="p-title">${esc(title)}</h1>
       ${lead ? `<p class="phero__lead">${esc(lead)}</p>` : ''}
+      ${actions ? `<div class="phero__actions">${actions}</div>` : ''}
     </div>
     ${extra}
   </div>

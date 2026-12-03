@@ -35,6 +35,11 @@ function checkUrl(u, label, rel, errors) {
   if (u && !isHttpsUrl(u)) errors.push(`${rel}: ${label}のURLは「https://」から始まる形で書いてください（今は「${u}」）。`);
 }
 
+// site.json のリンクは、このサイトの中のページ（「/」から始まる。例：/feedback/#call）でもよい
+function checkLink(u, label, rel, errors) {
+  if (u && !isHttpsUrl(u) && !/^\/(?!\/)[^\s"'<>]*$/.test(u)) errors.push(`${rel}: ${label}は「https://」から始まるURLか、「/」から始まるこのサイトの中のページで書いてください（今は「${u}」）。`);
+}
+
 function normalizeVenue(raw, slug, rel, files, errors, warnings) {
   const v = {
     slug,
@@ -162,7 +167,7 @@ export async function loadAll(root, today) {
   const peopleRaw = (await readJson(C('people.json'), 'content/people.json', errors)) || [];
 
   site.links = site.links || {};
-  for (const [k, u] of Object.entries(site.links)) checkUrl(u, `links.${k}`, 'content/site.json', errors);
+  for (const [k, u] of Object.entries(site.links)) checkLink(u, `links.${k}`, 'content/site.json', errors);
   if (site.baseUrl && !isHttpsUrl(site.baseUrl)) errors.push('content/site.json: baseUrl は「https://」から始まる形で書いてください。');
 
   const venues = [];
