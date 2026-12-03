@@ -1,0 +1,15 @@
+{
+  "name": "inori-tomoshibi-relay",
+  "private": true,
+  "version": "0.1.0",
+  "description": "祈りの灯火リレー 案内サイト（試作）",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "dev": "node scripts/dev.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

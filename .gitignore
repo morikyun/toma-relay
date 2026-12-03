@@ -1,0 +1,20 @@
+# 組み立てたサイト・手で上げる zip・下書き
+dist/
+release/
+drafts/
+*.zip
+
+# 手元の道具
+node_modules/
+.wrangler/
+.DS_Store
+*.log
+
+# 認証情報・設定（ファイルに置かない）
+.env*
+.dev.vars*
+*.pem
+*.key
+wrangler.toml
+wrangler.json
+wrangler.jsonc

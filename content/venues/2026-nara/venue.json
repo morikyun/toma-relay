@@ -1,0 +1,60 @@
+{
+  "place": "奈良",
+  "placeReading": "なら",
+  "title": "星奉",
+  "titleReading": "ほしたてまつり",
+  "subtitle": "總水とおま Acoustic Live in 奈良",
+  "date": "2026-07-07",
+  "dateNote": "",
+  "time": { "open": "14:00", "start": "15:00", "end": "" },
+  "venueName": "奈良公園バスターミナル レクチャーホール",
+  "address": "奈良県奈良市登大路町76",
+  "venueUrl": "",
+  "coords": { "lat": 34.684, "lng": 135.838 },
+  "lead": "ひとつの「呼びたい」から始まった、最初の灯火。",
+  "host": "",
+  "performers": ["總水とおま"],
+  "program": ["平和文明開闢宣言（道庭成心先生）", "總水とおま アコースティックライブ"],
+  "organizers": [
+    { "name": "村田佳平さん", "role": "発起人", "url": "" },
+    { "name": "yuricomoonさん", "role": "発起人", "url": "" },
+    {
+      "name": "A-sariプロジェクトのみなさん",
+      "role": "企画・運営",
+      "url": "",
+      "members": ["yuricomoonさん", "橋爪玲奈さん", "もりさきみさとさん", "山村みきさん", "おおいしきみえさん"]
+    }
+  ],
+  "tickets": { "status": "closed", "saleStart": "", "url": "", "price": "", "note": "300席は完売しました。" },
+  "links": [],
+  "videos": [],
+  "access": { "mapQuery": "奈良公園バスターミナル", "notes": [] },
+  "faq": [],
+  "report": {
+    "summary": "300席が完売し、七夕の奈良で最初の灯火が灯りました。冒頭の平和文明開闢宣言のあと、總水とおまのアコースティックライブが続きました。",
+    "numbers": [{ "value": "300", "unit": "席", "label": "完売" }],
+    "gallery": [
+      {
+        "src": "photo-01.webp",
+        "alt": "満席の客席を背に、舞台に並んだ人たちが両手をあげて笑っている集合写真",
+        "caption": "300席の会場が、いっぱいに。"
+      },
+      {
+        "src": "photo-02.webp",
+        "alt": "鹿のかぶりものをした人が舞台で両手を広げ、奥に「平和文明」と書かれた書が立っている",
+        "caption": "舞台には、奈良の鹿も。"
+      },
+      {
+        "src": "photo-03.webp",
+        "alt": "着物姿の人たちや鹿のかぶりものの人が、舞台の上に並んで拍手している",
+        "caption": "舞台の上で、拍手。"
+      },
+      {
+        "src": "photo-04.webp",
+        "alt": "そろいの黒いTシャツの人たちを中心に、階段に集まってポーズをとっている記念写真",
+        "caption": "当日を支えたみなさん。"
+      }
+    ],
+    "voices": []
+  }
+}

@@ -1,0 +1,70 @@
+name: 動画・ブログを紹介する
+description: 仲間の動画やブログを、サイトの一覧に載せます。
+title: "[紹介] "
+labels: ["紹介"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **ここに書いた内容は、だれでも見られる形で公開されます。**
+        - 連絡先や、子どもの名前は書かないでください。
+        - 紹介する動画・ブログを作った本人に、ここで紹介してよいかを確かめてから送ってください。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 種類
+      options:
+        - 動画（YouTube など）
+        - ブログ・記事
+        - そのほかのページ
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: 題名
+    validations:
+      required: true
+  - type: input
+    id: by
+    attributes:
+      label: 作った人・チャンネルの表示名
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: エリア
+      placeholder: 和歌山
+  - type: input
+    id: date
+    attributes:
+      label: 公開した日
+      placeholder: 2027-02-01
+  - type: input
+    id: point
+    attributes:
+      label: 見どころの一言（40字以内）
+    validations:
+      required: true
+  - type: input
+    id: venue
+    attributes:
+      label: 関係する開催地（あれば）
+      placeholder: 和歌山「神言」
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 送る前の確認
+      options:
+        - label: 作った本人に、このサイトで紹介してよいことを確かめました
+          required: true
+        - label: この内容が、だれでも見られる形で公開されることを理解しています
+          required: true

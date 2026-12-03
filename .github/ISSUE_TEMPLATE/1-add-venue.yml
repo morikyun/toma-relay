@@ -1,0 +1,120 @@
+name: 開催地を追加・更新する
+description: 新しい灯火（開催地）を登録したり、決まったことを書き足したりします。
+title: "[開催地] "
+labels: ["開催地"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **ここに書いた内容は、だれでも見られる形で公開されます。**
+        - 電話番号・メールアドレスなどの連絡先や、子どもの名前は書かないでください。
+        - 人が写る写真や告知画像（フライヤー）は、ここに貼らないでください。Messenger などで、運営の担当に直接送ってください。
+        - まだ発表されていない開催地は、登録しないでください。
+        - わからない項目は、空のままで大丈夫です。
+  - type: input
+    id: place
+    attributes:
+      label: 地名
+      placeholder: 和歌山
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: 会の名前（よみがあれば、かっこで）
+      placeholder: 神言（かみごと）
+    validations:
+      required: true
+  - type: input
+    id: subtitle
+    attributes:
+      label: 副題
+      placeholder: kamigoto in 和歌山 ～マワリテメクル星奉～
+  - type: input
+    id: date
+    attributes:
+      label: 日にち
+      placeholder: 2027-07-07
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: 時間（開場・開演・終演）
+      placeholder: 開場 13:30 ／ 開演 14:00
+  - type: input
+    id: venue
+    attributes:
+      label: 会場名と住所
+      description: 公共のホールなど、公開されている会場は番地まで書いてください。個人の家が会場のときは、市町村までにしてください。
+      placeholder: 和歌山城ホール（和歌山県和歌山市七番丁25番地の1）
+    validations:
+      required: true
+  - type: input
+    id: venue-url
+    attributes:
+      label: 会場の公式サイト
+      placeholder: https://
+  - type: input
+    id: lead
+    attributes:
+      label: ひとことの紹介（40字くらいまで）
+      placeholder: ふたたびの七夕に、灯は和歌山へ。
+    validations:
+      required: true
+  - type: textarea
+    id: people
+    attributes:
+      label: 発起人・主催・運営（ページに載せる表示名と役割）
+      description: 載せることについて、本人の同意をもらった名前だけを書いてください。グループは、メンバーのお名前もいっしょに書けます。お名前にリンク（ホームページ・YouTube・ブログなど）をつけたいときは、お名前のあとに URL を書いてください。
+      placeholder: |
+        ◯◯さん（発起人） https://...
+        ◯◯チーム（企画・運営）：◯◯さん、◯◯さん
+  - type: textarea
+    id: program
+    attributes:
+      label: 内容・出演
+  - type: dropdown
+    id: ticket-status
+    attributes:
+      label: チケットの状態
+      options:
+        - まだわからない
+        - 販売前（販売開始日が決まっている）
+        - 販売中
+        - 完売
+        - 販売終了
+        - チケットは不要
+    validations:
+      required: true
+  - type: textarea
+    id: ticket-detail
+    attributes:
+      label: チケットのくわしいこと
+      description: 販売開始日・販売終了日、販売ページの URL、料金など。券の種類（一般・会員向けなど）がいくつかあるときは、種類ごとに書いてください。
+  - type: textarea
+    id: events
+    attributes:
+      label: 関連イベント（前夜祭・ツアーなど）
+      description: 本番の前後に開かれる会があれば、名前・日にち・時間・内容・料金・申し込みページの URL・締め切りを書いてください。
+  - type: textarea
+    id: story
+    attributes:
+      label: この灯火の物語
+      description: どうしてこの土地に灯ることになったのか。3〜5行くらいで大丈夫です。人の言葉を載せるときは、本人に確かめてからにしてください。
+  - type: textarea
+    id: links
+    attributes:
+      label: 関連するブログ・動画の URL
+      placeholder: https://
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 送る前の確認
+      options:
+        - label: この開催地は、すでに公に発表されています
+          required: true
+        - label: 名前や言葉を載せる人には、掲載の同意をもらっています
+          required: true
+        - label: この内容が、だれでも見られる形で公開されることを理解しています
+          required: true

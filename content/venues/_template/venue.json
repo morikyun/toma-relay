@@ -1,0 +1,29 @@
+{
+  "place": "（地名）",
+  "placeReading": "",
+  "title": "（会の名前）",
+  "titleReading": "",
+  "subtitle": "",
+  "date": "2099-01-01",
+  "dateNote": "",
+  "time": { "open": "", "start": "", "end": "" },
+  "venueName": "（会場名）",
+  "address": "（会場の住所。公共のホールなどは番地まで）",
+  "venueUrl": "",
+  "coords": { "lat": 35.0, "lng": 135.0 },
+  "lead": "（ひとことの紹介）",
+  "visual": null,
+  "host": "",
+  "performers": ["總水とおま"],
+  "program": [],
+  "organizers": [
+    { "name": "（お名前。本人の同意を確認してから）", "role": "発起人", "url": "", "members": [] }
+  ],
+  "tickets": { "status": "unknown", "saleStart": "", "saleEnd": "", "url": "", "price": "", "note": "", "items": [] },
+  "events": [],
+  "links": [],
+  "videos": [],
+  "access": { "mapQuery": "", "notes": [] },
+  "faq": [],
+  "report": null
+}
