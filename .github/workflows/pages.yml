@@ -34,6 +34,8 @@ jobs:
           node-version-file: .node-version
       - name: 内容のまちがいを調べる
         run: node scripts/build.mjs --check
+      - name: 日付で切りかわる表示を、1日ずつ確かめる
+        run: node --test scripts/test/date-switch.test.mjs
       - name: サイトを組み立てる
         run: node scripts/build.mjs
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

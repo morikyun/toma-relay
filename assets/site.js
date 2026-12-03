@@ -2,10 +2,12 @@
 (() => {
   'use strict';
 
-  // 1. 「あと◯日」を、見ている日に合わせて数え直す（日本時間）
+  // 1. 「あと◯日」を、見ている日に合わせて数え直す（日本時間）。
+  //    確認用サイトで日付を変えて見ているとき（<html data-today>）は、その日で数える
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
   const p = Object.fromEntries(parts.map((x) => [x.type, x.value]));
-  const today = Date.UTC(+p.year, +p.month - 1, +p.day);
+  const forced = /^(\d{4})-(\d{2})-(\d{2})$/.exec(document.documentElement.dataset.today || '');
+  const today = forced ? Date.UTC(+forced[1], +forced[2] - 1, +forced[3]) : Date.UTC(+p.year, +p.month - 1, +p.day);
   document.querySelectorAll('[data-countdown]').forEach((el) => {
     const [y, m, d] = el.dataset.countdown.split('-').map(Number);
     const days = Math.round((Date.UTC(y, m - 1, d) - today) / 864e5);
