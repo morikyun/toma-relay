@@ -13,14 +13,18 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const DIR = path.join(ROOT, '.github', 'ISSUE_TEMPLATE');
 const forms = readdirSync(DIR).filter((f) => f.endsWith('.yml') && f !== 'config.yml').sort();
 const read = (f) => readFileSync(path.join(DIR, f), 'utf8');
+// このリポジトリで使える Issue の Type。フォームの「type:」は、このどれかにします
+const TYPES = ['Task', 'Bug', 'Feature'];
+const typeOf = (y) => /^type: (.+)$/m.exec(y)?.[1];
 
 test('ページから開くフォームと、.github/ISSUE_TEMPLATE のフォームが同じ', () => {
   assert.deepEqual([...formFiles()].sort(), forms);
 });
 
-test('どのフォームにも、公開されることの注意と、送る前の確認がある', () => {
+test('どのフォームにも、Type・ラベル・公開されることの注意と、送る前の確認がある', () => {
   for (const f of forms) {
     const y = read(f);
+    assert.ok(TYPES.includes(typeOf(y)), `${f}：「type:」を ${TYPES.join('・')} のどれかにしてください`);
     assert.match(y, /だれでも見られる形で公開されます/, f);
     assert.match(y, /- label: この内容が、だれでも見られる形で公開されることを理解しています\n\s+required: true/, f);
     assert.match(y, /^labels: \["[^"]+"(?:, "[^"]+")*\]$/m, f);
@@ -72,7 +76,7 @@ test('ページのボタンが、それぞれのフォームを開く', async ()
   assert.ok(read('config.yml').includes(`url: ${data.site.baseUrl}/feedback/`));
 });
 
-test('README の登録ガイドが、どのフォームも、名前とラベルをそろえて案内している', async () => {
+test('README の登録ガイドが、どのフォームも、名前・Type・ラベルをそろえて案内している', async () => {
   const readme = readFileSync(path.join(ROOT, 'README.md'), 'utf8').split('\n');
   const { site } = await loadAll(ROOT, '2026-07-01');
   for (const f of forms) {
@@ -82,7 +86,7 @@ test('README の登録ガイドが、どのフォームも、名前とラベル�
     const line = readme.find((l) => l.includes(`(${site.links.repo}/issues/new?template=${f})`));
     assert.ok(line, `${f}：README の「まず、お願いしたいことを選びます」に、このフォームへのリンクがありません`);
     assert.ok(line.includes(`[${name}](`), `${f}：README のリンクの文字を、フォームの名前「${name}」にそろえてください`);
-    const label = `ラベルは「${labels.join('」「')}」`;
-    assert.ok(line.includes(label), `${f}：README に「${label}」と書いてください`);
+    const kinds = `Type は「${typeOf(y)}」、ラベルは「${labels.join('」「')}」`;
+    assert.ok(line.includes(kinds), `${f}：README に「${kinds}」と書いてください`);
   }
 });

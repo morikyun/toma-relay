@@ -1,6 +1,7 @@
 name: 動画・ブログを紹介する
 description: 灯火の記録や、仲間の動画・ブログを、サイトの一覧に載せます。
 title: "[紹介] "
+type: Task
 labels: ["紹介"]
 body:
   - type: markdown

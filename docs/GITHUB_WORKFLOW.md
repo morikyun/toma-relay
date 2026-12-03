@@ -8,7 +8,7 @@ TOMA推し活部のサイトと同じ仕組みです。Cloudflare Pages の Git 
 
 ## ふだんの流れ
 
-1. サイトの「声を届ける」（https://toma-relay.pages.dev/feedback/ ）から、6つのフォーム（灯火を呼びたい／開催地を登録・更新する／動画・ブログを紹介する／まちがい・表示のくずれを直す／サイトへのアイデア／質問・相談）を選んで登録してもらいます。GitHub の **Issues → New issue** からも同じフォームを選べます。フォームに合わせたラベル（呼びたい／開催地／紹介／直す／アイデア／質問）が自動でつきます。GitHub がはじめての方には、[README](../README.md) の登録ガイド（画面の進み方と、GitHub の言葉の案内）を案内してください。
+1. サイトの「声を届ける」（https://toma-relay.pages.dev/feedback/ ）から、6つのフォーム（灯火を呼びたい／開催地を登録・更新する／動画・ブログを紹介する／まちがい・表示のくずれを直す／サイトへのアイデア／質問・相談）を選んで登録してもらいます。GitHub の **Issues → New issue** からも同じフォームを選べます。フォームに合わせて、Type（まちがい・表示のくずれを直すは Bug、サイトへのアイデアは Feature、ほかは Task）と、ラベル（呼びたい／開催地／紹介／直す／アイデア／質問）が自動でつきます。GitHub がはじめての方には、[README](../README.md) の登録ガイド（画面の進み方と、GitHub の言葉の案内）を案内してください。
 2. 運営が内容を確かめ、Codex に Issue の URL を渡して「この Issue に対応して PR を作って」と頼みます。Issue を登録しただけで AI が動き出す設定ではありません。
 3. PR ができると、**Build and test**（内容のチェックと組み立て）が動きます。同じリポジトリのブランチからの PR では、**Deploy preview** が morikyun の承認を待ちます。
 4. **Files changed** で変更を確かめます。文章や開催地の依頼なのに、`.github/`・`scripts/`・`assets/`・`docs/`・`package.json`・`AGENTS.md` に説明のない変更があれば、承認せずに確かめてください。問題がなければ、Actions の **Review deployments** で `preview` を選び、**Approve and deploy** を押します。これは確認用サイトを出すための承認で、本番の承認とは別です。Codex はこの承認を代わりにしません。

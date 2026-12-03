@@ -252,5 +252,5 @@ AGENTS.md                AI（Codex など）に守ってもらう約束
 ## 9. 次にやること
 
 - 共有したときに出る画像（OGP 画像）を作る。開催地のページは、`visual`（告知画像）があれば、`baseUrl` を入れた時点でそれが共有画像になります
-- 「声を届ける」のページと Issue フォーム（`.github/ISSUE_TEMPLATE/`）の文面を、運営の言葉で見直す。フォームのファイル名・名前・ラベルを変えたときは、`scripts/lib/page-feedback.mjs` と、README の登録ガイドの一覧もそろえます（`npm test` で確かめられます）
+- 「声を届ける」のページと Issue フォーム（`.github/ISSUE_TEMPLATE/`）の文面を、運営の言葉で見直す。フォームのファイル名・名前・Type・ラベルを変えたときは、`scripts/lib/page-feedback.mjs` と、README の登録ガイドの一覧もそろえます（`npm test` で確かめられます）
 - 必要になったら、独自ドメインを検討する

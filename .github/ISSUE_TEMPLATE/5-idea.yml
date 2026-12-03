@@ -1,6 +1,7 @@
 name: サイトへのアイデア
 description: もっと見やすく、使いやすく。「こんなページがあったら」という提案も。
 title: "[アイデア] "
+type: Feature
 labels: ["アイデア"]
 body:
   - type: markdown
