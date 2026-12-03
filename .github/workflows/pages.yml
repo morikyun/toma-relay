@@ -1,0 +1,152 @@
+name: チェックと公開（Cloudflare Pages）
+
+# PR を作ると：チェック → 確認用サイト（morikyun が承認してから公開）
+# main にマージすると：チェック → 本番（morikyun がマージした PR のときだけ）
+# 毎日0時5分（日本時間）：本番を組み立て直す。「次の灯火」「販売終了」などを、その日に合わせるため
+# 手順と最初の設定は docs/GITHUB_WORKFLOW.md にまとめています。
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "5 15 * * *" # 世界標準時 15:05 = 日本時間 0:05
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+      - name: 内容のまちがいを調べる
+        run: node scripts/build.mjs --check
+      - name: サイトを組み立てる
+        run: node scripts/build.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: website-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  preview:
+    name: Deploy preview
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      deployments: write
+    environment:
+      name: preview
+      url: ${{ steps.deploy.outputs.deployment-url }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: website-${{ github.sha }}
+          path: dist/
+      - name: 公開先のプロジェクトを確かめる
+        id: settings
+        run: node scripts/cloudflare-deploy-check.mjs
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DEPLOY_TARGET: preview
+          PREVIEW_BRANCH: pr-${{ github.event.pull_request.number }}
+      - name: 確認用サイトに公開する
+        id: deploy
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.168.0'
+          command: pages deploy dist --project-name=toma-relay --branch=${{ steps.settings.outputs.branch }} --commit-hash=${{ github.event.pull_request.head.sha }} --commit-dirty=true
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+      - name: 確認用サイトの案内
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          printf '## 確認用サイト\n\n[確認用サイトを開く](%s)\n\n本番への公開は、このPRをもりきゅんさんがマージした後です。\n' "$PREVIEW_URL" >> "$GITHUB_STEP_SUMMARY"
+
+  production:
+    name: Deploy production
+    if: >-
+      github.ref == 'refs/heads/main' && (
+        (github.event_name == 'push' && github.actor == 'morikyun') ||
+        github.event_name == 'schedule' ||
+        (github.event_name == 'workflow_dispatch' && github.actor == 'morikyun')
+      )
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      deployments: write
+    environment:
+      name: production
+      url: https://toma-relay.pages.dev/
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      # 毎日の組み立て直しも、いまの main が「morikyun がマージした PR」の内容であることを確かめてから公開する
+      - name: morikyun がマージした内容か確かめる
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pr_number=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[] | select(.merged_at != null and .base.ref == "main") | .number' | head -n 1)
+          if [ -z "$pr_number" ]; then
+            echo '本番に公開できるのは、マージされた PR の内容だけです。' >&2
+            exit 1
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$pr_number" --jq '{sha: .merge_commit_sha, merger: .merged_by.login, merged: .merged, base: .base.ref}' > "$RUNNER_TEMP/merge.json"
+          jq -e --arg sha "$GITHUB_SHA" '.merged == true and .sha == $sha and .merger == "morikyun" and .base == "main"' "$RUNNER_TEMP/merge.json" > /dev/null
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: website-${{ github.sha }}
+          path: dist/
+      - name: 公開先のプロジェクトを確かめる
+        id: settings
+        run: node scripts/cloudflare-deploy-check.mjs
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DEPLOY_TARGET: production
+      - name: 本番に公開する
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.168.0'
+          command: pages deploy dist --project-name=toma-relay --branch=${{ steps.settings.outputs.branch }} --commit-hash=${{ github.sha }} --commit-dirty=true
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+      - name: 公開されたか確かめる
+        run: |
+          curl --fail --silent --show-error --retry 3 --output /dev/null https://toma-relay.pages.dev/
+          curl --fail --silent --show-error --retry 3 --output /dev/null https://toma-relay.pages.dev/venues/
+          printf '## 公開しました\n\n[本番サイトを開く](https://toma-relay.pages.dev/)\n\nCommit: `%s`\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
