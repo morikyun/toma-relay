@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: はじめての方へ：送り方と、書かないでほしいこと
+    url: https://toma-relay.pages.dev/feedback/
+    about: どのフォームを選ぶか、送る前に知っておいてほしいことを、サイトの「声を届ける」のページでご案内しています。

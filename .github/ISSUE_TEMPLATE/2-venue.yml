@@ -1,16 +1,28 @@
-name: 開催地を追加・更新する
-description: 新しい灯火（開催地）を登録したり、決まったことを書き足したりします。
+name: 開催地を登録・更新する
+description: 発表ずみの新しい灯火の登録や、チケット・時間など、決まったことの書き足し。会が終わったあとの記録も。
 title: "[開催地] "
 labels: ["開催地"]
 body:
   - type: markdown
     attributes:
       value: |
+        いちばん上の題名（Title）には、「[開催地] ◯◯のチケットの販売ページが決まりました」のように短く書いてください。
+        新しく登録するときは、会場・ひとことの紹介・チケットの状態も書いてください。決まったことを書き足すときは、地名・会の名前・日にちのほかは、変わったところだけで大丈夫です。わからない項目は、空のままにしてください。
+
         **ここに書いた内容は、だれでも見られる形で公開されます。**
         - 電話番号・メールアドレスなどの連絡先や、子どもの名前は書かないでください。
         - 人が写る写真や告知画像（フライヤー）は、ここに貼らないでください。Messenger などで、運営の担当に直接送ってください。
         - まだ発表されていない開催地は、登録しないでください。
-        - わからない項目は、空のままで大丈夫です。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: どちらですか
+      options:
+        - 新しい開催地を登録する
+        - 決まったことを書き足す・直す
+        - 会が終わったあとの記録を届ける
+    validations:
+      required: true
   - type: input
     id: place
     attributes:
@@ -48,8 +60,6 @@ body:
       label: 会場名と住所
       description: 公共のホールなど、公開されている会場は番地まで書いてください。個人の家が会場のときは、市町村までにしてください。
       placeholder: 和歌山城ホール（和歌山県和歌山市七番丁25番地の1）
-    validations:
-      required: true
   - type: input
     id: venue-url
     attributes:
@@ -60,8 +70,6 @@ body:
     attributes:
       label: ひとことの紹介（40字くらいまで）
       placeholder: ふたたびの七夕に、灯は和歌山へ。
-    validations:
-      required: true
   - type: textarea
     id: people
     attributes:
@@ -85,8 +93,6 @@ body:
         - 完売
         - 販売終了
         - チケットは不要
-    validations:
-      required: true
   - type: textarea
     id: ticket-detail
     attributes:
@@ -103,6 +109,11 @@ body:
       label: この灯火の物語
       description: どうしてこの土地に灯ることになったのか。3〜5行くらいで大丈夫です。人の言葉を載せるときは、本人に確かめてからにしてください。
   - type: textarea
+    id: report
+    attributes:
+      label: 会が終わったあとの記録
+      description: 当日のようすを2〜3行で。来場した人数など、載せたい数字もあれば。参加した方の声は、本人に掲載の同意をもらったものだけを書いてください。写真は、ここには貼らずに、運営に直接送ってください。
+  - type: textarea
     id: links
     attributes:
       label: 関連するブログ・動画の URL
@@ -118,3 +129,8 @@ body:
           required: true
         - label: この内容が、だれでも見られる形で公開されることを理解しています
           required: true
+  - type: markdown
+    attributes:
+      value: |
+        入力できたら、画面の下の「Create」を押してください（「Submit new issue」と出ることもあります）。
+        運営が内容を確かめて、確認したいことがあれば、この Issue のコメント欄でお聞きします。

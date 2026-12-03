@@ -88,6 +88,7 @@ export function pageTop(data) {
         ${btn({ href: resolve(a.link), label: a.cta, kind: a.feature ? 'primary' : 'ghost' })}
       </article>`).join('\n      ')}
     </div>
+    <p class="sec__foot">${btn({ href: '/feedback/', label: '要望や情報を届ける', kind: 'quiet' })}</p>
   </div>
 </section>`;
 

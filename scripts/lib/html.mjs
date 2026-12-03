@@ -73,6 +73,7 @@ function footer(site) {
         <li><a href="/venues/">灯火の道のり</a></li>
         <li><a href="/words/">ことばの案内</a></li>
         <li><a href="/badge/">バッジを貼る</a></li>
+        <li><a href="/feedback/">声を届ける</a></li>
       </ul>
       <ul>
         ${ext(L.oshikatsu, 'TOMA推し活部')}

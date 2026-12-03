@@ -1,0 +1,65 @@
+name: まちがい・表示のくずれを直す
+description: 文章や日にちのまちがい、古くなった情報、開かないリンク、文字の重なりなどを知らせます。
+title: "[直す] "
+labels: ["直す"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        気づいたことを、いつもの言葉で教えてください。原因を調べる必要はありません。
+        いちばん上の題名（Title）には、「[直す] ◯◯のページの開演時間がちがう」のように短く書いてください。
+
+        **ここに書いた内容は、だれでも見られる形で公開されます。** 連絡先や、子どもの名前は書かないでください。
+  - type: input
+    id: page
+    attributes:
+      label: どのページですか
+      description: ページの名前か、URL（画面の上に出るアドレス）を書いてください。
+      placeholder: 例：沖縄のページ
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: どこを、どう直したいですか
+      description: 表示のくずれのときは、何をしようとして、どうなったかを教えてください。
+      placeholder: |
+        いま：
+        正しくは：
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: もとになる情報（公式の告知の URL など）
+      placeholder: https://
+  - type: dropdown
+    id: device
+    attributes:
+      label: 何でサイトを見ていましたか（表示のくずれのとき）
+      options:
+        - わからない
+        - iPhone
+        - Android のスマートフォン
+        - iPad・タブレット
+        - Windows のパソコン
+        - Mac
+        - そのほか
+      default: 0
+  - type: textarea
+    id: image
+    attributes:
+      label: 画面の画像・補足
+      description: この欄に、画面の画像を貼りつけられます。連絡先などの個人の情報や、人の顔が写っていないものにしてください。
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 送る前の確認
+      options:
+        - label: この内容が、だれでも見られる形で公開されることを理解しています
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        入力できたら、画面の下の「Create」を押してください（「Submit new issue」と出ることもあります）。
+        運営が確かめて、追加で教えてほしいことがあれば、この Issue のコメント欄でお聞きします。

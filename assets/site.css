@@ -767,6 +767,55 @@ a.rnav:hover { transform: translateY(-2px); border-color: rgba(212, 175, 55, .7)
 .nf__lead { margin-top: 12px; color: var(--night-muted); }
 .nf__btns { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
+/* ---------- 声を届ける（要望・情報の受付） ---------- */
+.phero__actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+.fb-intro__inner { display: grid; gap: 32px; }
+@media (min-width: 960px) {
+  .fb-intro__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+}
+.fb-intro .sec__head { margin-bottom: 0; }
+.fb-intro__copy p { margin-top: 18px; max-width: 34em; color: var(--ink-2); }
+.fb-before { padding: 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+@media (min-width: 720px) { .fb-before { padding: 28px 30px; } }
+.fb-before__title { font-size: 18px; }
+.fb-before ul { margin-top: 14px; padding-left: 1.2em; display: grid; gap: 8px; }
+.fb-before li { font-size: 15px; line-height: 1.8; }
+.fb-before li::marker { color: var(--accent-text); }
+.fb-before__more { margin-top: 10px; }
+
+.fb-forms { background: var(--paper-2); }
+.fcall { gap: 14px; }
+.fcall__title { font-size: clamp(28px, 6.4vw, 40px); letter-spacing: .1em; color: var(--gold-soft); }
+.fcall__notes { display: grid; gap: 12px; width: 100%; max-width: 44em; margin: 6px 0 10px; padding-top: 18px; border-top: 1px solid var(--night-line); }
+.fcall__note { display: grid; gap: 2px; font-size: 15px; }
+@media (min-width: 560px) { .fcall__note { grid-template-columns: 6.5em minmax(0, 1fr); gap: 16px; } }
+.fcall__note dt { font-weight: 700; color: var(--gold-soft); }
+.fcall__note dd { margin: 0; color: var(--night-muted); }
+.fcall__sub { font-size: 13px; color: var(--night-muted); }
+
+.fgroup { margin-top: 48px; }
+.fgroup__title { margin-bottom: 16px; font-size: clamp(20px, 4.6vw, 24px); }
+.fgrid { display: grid; gap: 14px; }
+.fgrid__item { display: flex; }
+@media (min-width: 720px) { .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1080px) { .fgrid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fcard__title { margin-top: 2px; font-size: 19px; line-height: 1.6; letter-spacing: .06em; }
+.fcard__text { margin-top: 4px; font-size: 15px; color: var(--ink-2); }
+
+.fsteps { display: grid; gap: 28px; }
+@media (min-width: 960px) { .fsteps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; } }
+.fstep { padding-top: 18px; border-top: 1px solid var(--line-strong); }
+.fstep__num { font-family: var(--font-serif); font-size: 34px; font-weight: 700; line-height: 1; color: var(--accent-text); }
+.fstep__title { margin-top: 12px; font-size: 19px; }
+.fstep__text { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
+.fafter { margin-top: 56px; display: grid; gap: 14px; }
+@media (min-width: 960px) { .fafter { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fafter__item { padding: 22px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.fafter__title { font-size: 18px; }
+.fafter__text { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
+.fafter__btn { margin-top: 14px; }
+
 /* ---------- フッター ---------- */
 .site-footer { padding-block: 48px 40px; background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; }
 .site-footer__inner { display: grid; gap: 28px; }
@@ -777,7 +826,7 @@ a.rnav:hover { transform: translateY(-2px); border-color: rgba(212, 175, 55, .7)
 .logo--ink .logo__mark { color: var(--accent-text); }
 .site-footer__tagline { margin-top: 8px; font-family: var(--font-serif); color: var(--ink-2); }
 .site-footer__nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-.site-footer__nav ul { display: grid; gap: 2px; list-style: none; padding: 0; }
+.site-footer__nav ul { display: grid; align-content: start; gap: 2px; list-style: none; padding: 0; }
 .site-footer__nav a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; }
 .site-footer__nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .site-footer__notes { display: grid; gap: 6px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }

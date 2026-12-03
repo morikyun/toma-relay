@@ -1,0 +1,77 @@
+name: 灯火を呼びたい
+description: 「この土地にも、とおまさんの音を」。発起人として手を挙げたい人も、気持ちを届けたい人も。
+title: "[呼びたい] "
+labels: ["呼びたい"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        奈良も沖縄も和歌山も、発起人の「呼びたい」から始まりました。
+        「この土地にも、とおまさんの音を届けたい」と感じたら、その気持ちを教えてください。日にちも会場も仲間も、まだ決まっていなくて大丈夫です。
+
+        いちばん上の題名（Title）には、「[呼びたい] ◯◯に呼びたい」のように短く書いてください。＊の印がある欄だけでも送れます。
+
+        **ここに書いた内容は、だれでも見られる形で公開されます。**
+        - 電話番号・メールアドレス・住所などの連絡先や、子どもの名前は書かないでください。運営からは、この Issue のコメント欄でお返事します。
+        - 人が写る写真は、貼らないでください。
+        - 日にちや会場の話が進んでいて、まだ発表していない計画は、ここには書かずに、運営に直接ご相談ください。
+  - type: input
+    id: area
+    attributes:
+      label: 呼びたい土地
+      description: 都道府県だけでも、市町村まででも大丈夫です。
+      placeholder: 例：◯◯県の◯◯市
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: その土地に呼びたい気持ち
+      description: 思い立ったきっかけや、音を届けたい人のことなど。短くても大丈夫です。
+      placeholder: 例：ふるさとの家族や友だちにも、あの音を聞いてほしいと思いました。
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: どんなかたちで関わりたいですか
+      options:
+        - まだわからない・相談したい
+        - 発起人として、手を挙げたい
+        - 発起人を手伝う仲間として、関わりたい
+        - まずは、気持ちを届けたい
+      default: 0
+  - type: dropdown
+    id: stage
+    attributes:
+      label: いまの様子にいちばん近いもの
+      options:
+        - まだ、気持ちだけ
+        - いっしょに動けそうな仲間がいる
+        - 会場や時期を、考えはじめている
+      default: 0
+  - type: textarea
+    id: dream
+    attributes:
+      label: どんな会にしたいですか
+      description: 会のかたちや、いっしょにやりたいことなど、夢のままで大丈夫です。会場の名前や日にちの候補は、ここには書かずに、運営とのやりとりの中で教えてください。
+  - type: textarea
+    id: ask
+    attributes:
+      label: 運営に聞いてみたいこと
+      placeholder: 例：発起人は、どんなことをするのですか。
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 送る前の確認
+      options:
+        - label: この内容が、だれでも見られる形で公開されることを理解しています
+          required: true
+        - label: 連絡先や、まだ発表していない計画は書いていません
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        入力できたら、画面の下の「Create」を押してください（「Submit new issue」と出ることもあります）。
+        運営が読んで、この Issue のコメント欄でお返事します。くわしいお話は、公開されない方法でやりとりできるよう、運営からご案内します。
+        同じ土地に呼びたい人がいたら、この Issue へのコメントで、気持ちを重ねることもできます。

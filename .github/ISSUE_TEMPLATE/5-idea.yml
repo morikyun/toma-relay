@@ -1,0 +1,46 @@
+name: サイトへのアイデア
+description: もっと見やすく、使いやすく。「こんなページがあったら」という提案も。
+title: "[アイデア] "
+labels: ["アイデア"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        「こうなるとうれしい」という希望を教えてください。作り方を考える必要はありません。
+        いちばん上の題名（Title）には、「[アイデア] 次の灯火の日を、カレンダーに入れたい」のように短く書いてください。
+
+        **ここに書いた内容は、だれでも見られる形で公開されます。** 連絡先や、子どもの名前は書かないでください。
+  - type: textarea
+    id: idea
+    attributes:
+      label: どんなことができると、うれしいですか
+      placeholder: 例：スマホで見たとき、日にちの文字をもう少し大きくしてほしいです。
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: どのページのことですか
+      placeholder: 例：トップページ、サイト全体
+  - type: textarea
+    id: why
+    attributes:
+      label: いま困っていること・あると助かる場面
+      placeholder: 例：次の灯火の日にちを、いつも手で書き写しています。
+  - type: textarea
+    id: refs
+    attributes:
+      label: 参考の URL・画像
+      description: 似たことができるサイトなど。画像は、この欄に貼りつけられます。個人の情報や、人の顔が写っていないものにしてください。
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 送る前の確認
+      options:
+        - label: この内容が、だれでも見られる形で公開されることを理解しています
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        入力できたら、画面の下の「Create」を押してください（「Submit new issue」と出ることもあります）。
+        運営が読んで、この Issue のコメント欄でお返事します。
