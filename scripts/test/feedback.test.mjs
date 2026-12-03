@@ -1,4 +1,4 @@
-// 「声を届ける」のページ（/feedback/）と、GitHub の Issue フォームがそろっているかのテスト
+// 「声を届ける」のページ（/feedback/）・README の登録ガイドと、GitHub の Issue フォームがそろっているかのテスト
 // （node --test scripts/test/feedback.test.mjs）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,14 +13,18 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const DIR = path.join(ROOT, '.github', 'ISSUE_TEMPLATE');
 const forms = readdirSync(DIR).filter((f) => f.endsWith('.yml') && f !== 'config.yml').sort();
 const read = (f) => readFileSync(path.join(DIR, f), 'utf8');
+// このリポジトリで使える Issue の Type。フォームの「type:」は、このどれかにします
+const TYPES = ['Task', 'Bug', 'Feature'];
+const typeOf = (y) => /^type: (.+)$/m.exec(y)?.[1];
 
 test('ページから開くフォームと、.github/ISSUE_TEMPLATE のフォームが同じ', () => {
   assert.deepEqual([...formFiles()].sort(), forms);
 });
 
-test('どのフォームにも、公開されることの注意と、送る前の確認がある', () => {
+test('どのフォームにも、Type・ラベル・公開されることの注意と、送る前の確認がある', () => {
   for (const f of forms) {
     const y = read(f);
+    assert.ok(TYPES.includes(typeOf(y)), `${f}：「type:」を ${TYPES.join('・')} のどれかにしてください`);
     assert.match(y, /だれでも見られる形で公開されます/, f);
     assert.match(y, /- label: この内容が、だれでも見られる形で公開されることを理解しています\n\s+required: true/, f);
     assert.match(y, /^labels: \["[^"]+"(?:, "[^"]+")*\]$/m, f);
@@ -64,8 +68,25 @@ test('ページのボタンが、それぞれのフォームを開く', async ()
   const repo = data.site.links.repo;
   for (const f of formFiles()) assert.ok(html.includes(`href="${repo}/issues/new?template=${f}"`), f);
   assert.match(html, /id="call"/);
+  // GitHub がはじめての方へ、README の登録ガイドを案内する
+  assert.ok(html.includes(`href="${repo}/blob/main/README.md"`));
   // トップの「呼びたい声を送る」は、このページの「灯火を呼びたい」へ
   assert.match(site.get('index.html'), /<a class="btn btn--primary" href="\/feedback\/#call">呼びたい声を送る/);
   // GitHub の「New issue」の画面からも、このページを案内する
   assert.ok(read('config.yml').includes(`url: ${data.site.baseUrl}/feedback/`));
+});
+
+test('README の登録ガイドが、どのフォームも、名前・Type・ラベルをそろえて案内している', async () => {
+  const readme = readFileSync(path.join(ROOT, 'README.md'), 'utf8').split('\n');
+  const { site } = await loadAll(ROOT, '2026-07-01');
+  for (const f of forms) {
+    const y = read(f);
+    const name = /^name: (.+)$/m.exec(y)[1].replace(/^(["'])(.*)\1$/, '$2');
+    const labels = JSON.parse(/^labels: (\[.*\])$/m.exec(y)[1]);
+    const line = readme.find((l) => l.includes(`(${site.links.repo}/issues/new?template=${f})`));
+    assert.ok(line, `${f}：README の「まず、お願いしたいことを選びます」に、このフォームへのリンクがありません`);
+    assert.ok(line.includes(`[${name}](`), `${f}：README のリンクの文字を、フォームの名前「${name}」にそろえてください`);
+    const kinds = `Type は「${typeOf(y)}」、ラベルは「${labels.join('」「')}」`;
+    assert.ok(line.includes(kinds), `${f}：README に「${kinds}」と書いてください`);
+  }
 });

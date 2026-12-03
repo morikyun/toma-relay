@@ -1,6 +1,7 @@
 name: 開催地を登録・更新する
 description: 発表ずみの新しい灯火の登録や、チケット・時間など、決まったことの書き足し。会が終わったあとの記録も。
 title: "[開催地] "
+type: Task
 labels: ["開催地"]
 body:
   - type: markdown

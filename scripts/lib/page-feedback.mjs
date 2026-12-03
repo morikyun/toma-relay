@@ -1,6 +1,6 @@
 // 声を届ける（/feedback/）：呼びたい気持ち・開催地の情報・サイトへの要望を、GitHub の Issue で受けつける案内。
-// フォームの中身は .github/ISSUE_TEMPLATE/ にあります。ファイル名を変えたら、下の file もそろえます
-// （ずれていないかは npm test で確かめます）。
+// フォームの中身は .github/ISSUE_TEMPLATE/ にあります。ファイル名を変えたら、下の file と、
+// README の登録ガイドの一覧もそろえます（ずれていないかは npm test で確かめます）。
 import { esc, linkAttrs } from './util.mjs';
 import { layout, btn, secHead } from './html.mjs';
 import { pageHero } from './page-misc.mjs';
@@ -40,6 +40,8 @@ export function pageFeedback(data) {
   const L = site.links || {};
   const repo = (L.repo || '').replace(/\/$/, '');
   const formUrl = (file) => (repo ? `${repo}/issues/new?template=${file}` : '');
+  // README.md の登録ガイド（画面の進み方と、GitHub の言葉の案内）
+  const guideUrl = repo ? `${repo}/blob/main/README.md` : '';
 
   const card = (f) => {
     const url = formUrl(f.file);
@@ -62,6 +64,8 @@ export function pageFeedback(data) {
       ${secHead({ title: '声は、GitHub で受け付けています。', id: 'fb-intro-title' })}
       <p>このサイトは、GitHub（ギットハブ）という場所で作っています。お願いや相談は、GitHub の「Issue（イシュー）」に一件ずつ書いてもらい、運営への連絡票として使っています。</p>
       <p>フォームの質問は日本語で、答えていくだけで送れます。ITのくわしい知識はいりません。</p>
+      ${guideUrl ? `<p>GitHub がはじめての方のために、画面の進み方と言葉の意味を、登録ガイドにまとめています。</p>
+      <p class="fb-intro__guide">${btn({ href: guideUrl, label: 'GitHub の登録ガイドを読む', kind: 'quiet' })}</p>` : ''}
     </div>
     <aside class="fb-before" aria-labelledby="fb-before-title">
       <h3 class="fb-before__title" id="fb-before-title">送る前に、知っておいてほしいこと</h3>

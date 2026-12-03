@@ -1,6 +1,7 @@
 name: 灯火を呼びたい
 description: 「この土地にも、とおまさんの音を」。発起人として手を挙げたい人も、気持ちを届けたい人も。
 title: "[呼びたい] "
+type: Task
 labels: ["呼びたい"]
 body:
   - type: markdown

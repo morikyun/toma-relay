@@ -1,6 +1,7 @@
 name: 質問・相談
 description: サイトや、このリレーについての質問・相談。どれを選ぶか迷ったときも、こちらへ。
 title: "[質問] "
+type: Task
 labels: ["質問"]
 body:
   - type: markdown

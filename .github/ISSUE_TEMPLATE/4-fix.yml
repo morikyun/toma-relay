@@ -1,6 +1,7 @@
 name: まちがい・表示のくずれを直す
 description: 文章や日にちのまちがい、古くなった情報、開かないリンク、文字の重なりなどを知らせます。
 title: "[直す] "
+type: Bug
 labels: ["直す"]
 body:
   - type: markdown
