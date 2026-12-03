@@ -3,15 +3,14 @@
 //   node scripts/build.mjs                 … 組み立てる
 //   node scripts/build.mjs --check         … 内容のまちがいだけを調べる（書き出さない）
 //   node scripts/build.mjs --today=2027-02-01  … 「今日」を変えて、表示の切りかわりをためす
+// 日付で表示が変わる日ごとの「先の日付の版」も作り、日本時間の0時に Cloudflare が切りかえます（scripts/lib/snapshots.mjs）。
 import { mkdir, writeFile, rm, cp, readdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadAll } from './lib/data.mjs';
 import { todayJST } from './lib/util.mjs';
-import { pageTop } from './lib/page-top.mjs';
-import { pageVenue } from './lib/page-venue.mjs';
-import { pageVenues, pageWords, pageBadge, page404 } from './lib/page-misc.mjs';
-import { badgeSvg } from './lib/badge.mjs';
+import { renderSite } from './lib/render.mjs';
+import { futureVersions, workerSource, routesJson, SNAP_FOLDER } from './lib/snapshots.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MARK = '.built-by-relay';
@@ -56,33 +55,37 @@ async function main() {
   }
   await rm(OUT, { recursive: true, force: true });
 
-  let pages = 0;
   const write = async (rel, body) => {
     const f = path.join(OUT, rel);
     await mkdir(path.dirname(f), { recursive: true });
     await writeFile(f, body);
-    if (rel.endsWith('.html')) pages++;
   };
 
-  await write('index.html', pageTop(data));
-  await write('venues/index.html', pageVenues(data));
+  const files = renderSite(data);
+  for (const [rel, body] of files) await write(rel, body);
   for (const v of data.venues) {
-    await write(`venues/${v.slug}/index.html`, pageVenue(v, data));
     for (const f of v.photos) {
       await cp(path.join(ROOT, 'content', 'venues', v.slug, f), path.join(OUT, 'venues', v.slug, f));
     }
   }
-  await write('words/index.html', pageWords(data));
-  await write('badge/index.html', pageBadge(data));
-  await write('404.html', page404(data));
-  await write('badge.svg', badgeSvg(data));
-  if (data.site.prototype) await write('robots.txt', 'User-agent: *\nDisallow: /\n');
   await cp(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
+
+  // 先の日付の版と、それを日本時間の0時に切りかえる Cloudflare のプログラム（_worker.js）
+  const versions = await futureVersions(ROOT, data, files);
+  for (const v of versions) {
+    for (const [rel, body] of v.files) await write(path.posix.join(SNAP_FOLDER, v.date, rel), body);
+  }
+  if (versions.length) {
+    await write('_worker.js', await workerSource(versions));
+    await write('_routes.json', routesJson(versions));
+  }
   await writeFile(path.join(OUT, MARK), '');
 
+  const pages = [...files.keys()].filter((f) => f.endsWith('.html')).length;
   const nx = data.next ? `／次の灯火 ${data.next.place} ${data.next.date}` : '';
+  const vs = versions.length ? `／先の日付の版 ${versions.map((v) => v.date).join('・')}` : '';
   const rel = path.relative(ROOT, OUT);
-  log(`できあがり：${rel && !rel.startsWith('..') ? rel : OUT}/ に ${pages} ページを書き出しました（今日 ${today}${nx}）。`);
+  log(`できあがり：${rel && !rel.startsWith('..') ? rel : OUT}/ に ${pages} ページを書き出しました（今日 ${today}${nx}${vs}）。`);
 }
 
 main().catch((e) => {
