@@ -50,7 +50,7 @@ body:
     id: image
     attributes:
       label: 画面の画像・補足
-      description: この欄に、画面の画像を貼りつけられます。連絡先などの個人の情報や、人の顔が写っていないものにしてください。
+      description: この欄に、画面の画像を貼りつけられます。連絡先などの個人の情報が写っていないものにしてください。人が写る写真は、公開の許可がとれているものだけにしてください。
   - type: checkboxes
     id: confirm
     attributes:
