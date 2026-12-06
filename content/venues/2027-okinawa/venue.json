@@ -39,7 +39,8 @@
   ],
   "program": ["カミムスヒ、優花、MAYURA∞三界によるライブ"],
   "organizers": [
-    { "name": "鹿さん", "role": "バトンを繋ぐ人" }
+    { "name": "カミムスヒ", "role": "発起人" },
+    { "name": "鹿さん", "role": "バトンを繋ぐシカ" }
   ],
   "tickets": {
     "status": "on_sale",
