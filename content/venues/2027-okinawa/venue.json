@@ -1,13 +1,13 @@
 {
   "place": "沖縄",
   "placeReading": "おきなわ",
-  "title": "八千代むすび",
+  "title": "カミムスヒ 八千代むすび",
   "titleReading": "",
-  "subtitle": "カミムスヒ Live in 沖縄",
+  "subtitle": "",
   "date": "2027-01-11",
   "dateNote": "祝",
   "time": { "open": "12:00", "start": "13:00", "end": "15:30" },
-  "venueName": "くくる糸満 大ホール",
+  "venueName": "シャボン玉石けん くくる糸満 大ホール",
   "address": "沖縄県糸満市潮崎町1丁目1番2",
   "venueUrl": "https://www.kukuru-itomancity.jp/news_entry.php?eid=182072#parking",
   "coords": { "lat": 26.124, "lng": 127.666 },
@@ -39,7 +39,7 @@
   ],
   "program": ["カミムスヒ、優花、MAYURA∞三界によるライブ"],
   "organizers": [
-    { "name": "鹿さん", "role": "発起人" }
+    { "name": "鹿さん", "role": "バトンを繋ぐ人" }
   ],
   "tickets": {
     "status": "on_sale",

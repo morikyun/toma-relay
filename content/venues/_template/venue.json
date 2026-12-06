@@ -17,7 +17,7 @@
   "performers": ["總水とおま"],
   "program": [],
   "organizers": [
-    { "name": "（お名前。本人の同意を確認してから）", "role": "発起人", "url": "", "members": [] }
+    { "name": "（お名前。本人の同意を確認してから）", "role": "バトンを繋ぐ人", "url": "", "members": [] }
   ],
   "tickets": { "status": "unknown", "saleStart": "", "saleEnd": "", "url": "", "price": "", "note": "", "items": [] },
   "events": [],
