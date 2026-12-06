@@ -74,10 +74,10 @@ body:
   - type: textarea
     id: people
     attributes:
-      label: 発起人・主催・運営（ページに載せる表示名と役割）
+      label: バトンを繋ぐ人・主催・運営（ページに載せる表示名と役割）
       description: 載せることについて、本人の同意をもらった名前だけを書いてください。グループは、メンバーのお名前もいっしょに書けます。お名前にリンク（ホームページ・YouTube・ブログなど）をつけたいときは、お名前のあとに URL を書いてください。
       placeholder: |
-        ◯◯さん（発起人） https://...
+        ◯◯さん（バトンを繋ぐ人） https://...
         ◯◯チーム（企画・運営）：◯◯さん、◯◯さん
   - type: textarea
     id: program

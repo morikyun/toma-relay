@@ -20,7 +20,7 @@ GitHub では、このようなお願いや相談を **Issue（イシュー）**
 
 **灯火のこと**
 
-- **[灯火を呼びたい](https://github.com/morikyun/toma-relay/issues/new?template=1-call.yml)**：「この土地にも、とおまさんの音を」。発起人として手を挙げたい人も、気持ちを届けたい人も。日にちや会場が決まっていなくても大丈夫です。Type は「Task」、ラベルは「呼びたい」。
+- **[灯火を呼びたい](https://github.com/morikyun/toma-relay/issues/new?template=1-call.yml)**：「この土地にも、とおまさんの音を」。バトンを繋ぐ人として手を挙げたい人も、気持ちを届けたい人も。日にちや会場が決まっていなくても大丈夫です。Type は「Task」、ラベルは「呼びたい」。
 - **[開催地を登録・更新する](https://github.com/morikyun/toma-relay/issues/new?template=2-venue.yml)**：発表ずみの新しい灯火の登録や、チケット・時間など決まったことの書き足し、会が終わったあとの記録。Type は「Task」、ラベルは「開催地」。
 - **[動画・ブログを紹介する](https://github.com/morikyun/toma-relay/issues/new?template=3-media.yml)**：灯火の記録や、仲間の動画・ブログを、サイトの一覧に載せます。作った人に、紹介してよいかを確かめてから送ってください。Type は「Task」、ラベルは「紹介」。
 

@@ -86,7 +86,7 @@ export function pageFeedback(data) {
       <h3 class="fcall__title" id="call-title">灯火を呼びたい</h3>
       <p class="jcard__text">この土地にも、とおまさんの音を届けたい。そう感じたら、その気持ちを送ってください。日にちも会場も仲間も、まだ決まっていなくて大丈夫です。</p>
       <dl class="fcall__notes">
-        <div class="fcall__note"><dt>書くこと</dt><dd>呼びたい土地と、その気持ち。発起人として手を挙げたいかどうかも、選べます。</dd></div>
+        <div class="fcall__note"><dt>書くこと</dt><dd>呼びたい土地と、その気持ち。バトンを繋ぐ人として手を挙げたいかどうかも、選べます。</dd></div>
         <div class="fcall__note"><dt>公開のこと</dt><dd>送った声は、だれでも見られます。同じ土地に呼びたい人が、見つけてくれるかもしれません。連絡先と、まだ発表していない計画は書かないでください。</dd></div>
         <div class="fcall__note"><dt>そのあと</dt><dd>運営がコメント欄でお返事します。くわしいお話は、公開されない方法でやりとりできるよう、運営からご案内します。</dd></div>
       </dl>
