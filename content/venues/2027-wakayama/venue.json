@@ -1,9 +1,9 @@
 {
   "place": "和歌山",
   "placeReading": "わかやま",
-  "title": "神言",
+  "title": "神言 -kamigoto-",
   "titleReading": "かみごと",
-  "subtitle": "kamigoto in 和歌山 ～マワリテメクル星奉～",
+  "subtitle": "",
   "date": "2027-07-07",
   "dateNote": "",
   "time": { "open": "", "start": "", "end": "" },
@@ -13,7 +13,26 @@
   "coords": { "lat": 34.227, "lng": 135.169 },
   "lead": "ふたたびの七夕に、灯は和歌山へ。",
   "host": "もりさきみさと with A-Sari Project",
-  "performers": ["總水とおま"],
+  "performers": [
+    {
+      "name": "總水とおま",
+      "reading": "そうす とおま",
+      "note": "",
+      "profile": "歌手・作曲家。宇宙の知恵など、目に見えない世界から受けとったものを、旋律と言葉にしています。「メディテーションロック」の提唱者です。"
+    },
+    {
+      "name": "大井 映理子",
+      "reading": "",
+      "note": "Amrita-rium",
+      "profile": "師のもとで学びを重ねて身につけた、こまやかな身体の使い方で、クリスタルボウルを奏でます。対面のセッションや講座もひらいています。"
+    },
+    {
+      "name": "Yukako",
+      "reading": "",
+      "note": "",
+      "profile": "古代の舞を受けつぐ方のもとで10年間学び、各地の奉納の舞に加わってきました。数秘やカタカムナ、口伝えで伝わってきた占いも、深く学んでいます。"
+    }
+  ],
   "program": [],
   "organizers": [
     { "name": "もりさきみさとさん", "role": "バトンを繋ぐ人", "url": "" },
